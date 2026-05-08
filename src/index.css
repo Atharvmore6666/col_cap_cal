@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GAB Bhilare Consultants — RCC Design Suite
+   Brand: Red house logo (#D62828-ish). Engineering app with dark/light theme.
+   All colors HSL. */
+
+@layer base {
+  :root {
+    /* Light theme */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --surface: 0 0% 100% / 0.85;
+    --panel: 210 30% 96% / 0.7;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Brand red — from GAB logo */
+    --brand: 357 78% 50%;
+    --brand-glow: 357 78% 50% / 0.25;
+    --brand-foreground: 0 0% 100%;
+
+    --primary: 357 78% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 30% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 357 78% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --accent-2: 199 89% 48%;
+    --warn: 38 92% 50%;
+    --success: 152 76% 40%;
+    --danger: 0 84% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 357 78% 50%;
+
+    --concrete: 215 25% 88%;
+    --concrete-stroke: 215 16% 75%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 14% 6%;
+    --foreground: 210 40% 98%;
+
+    --surface: 220 14% 9% / 0.85;
+    --panel: 220 14% 11% / 0.7;
+
+    --card: 220 14% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 14% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --brand: 357 82% 56%;
+    --brand-glow: 357 82% 56% / 0.35;
+    --brand-foreground: 0 0% 100%;
+
+    --primary: 357 82% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 357 82% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --accent-2: 199 89% 55%;
+    --warn: 38 92% 55%;
+    --success: 152 70% 45%;
+    --danger: 0 84% 62%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 25% 18%;
+    --input: 217 25% 18%;
+    --ring: 357 82% 56%;
+
+    --concrete: 217 30% 18%;
+    --concrete-stroke: 215 20% 35%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display {
+    font-family: 'Rajdhani', 'Outfit', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  .font-mono-eng {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .eng-panel {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    backdrop-filter: blur(16px);
+  }
+  .eng-section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: hsl(var(--muted-foreground));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eng-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: hsl(var(--border));
+  }
+  .eng-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: hsl(var(--muted-foreground));
+  }
+  .eng-input {
+    @apply w-full px-3.5 py-2.5 rounded-lg outline-none transition-all;
+    background: hsl(var(--muted) / 0.4);
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .eng-input:focus {
+    border-color: hsl(var(--brand));
+    box-shadow: 0 0 0 4px hsl(var(--brand-glow));
+    background: hsl(var(--brand) / 0.04);
+  }
+}
